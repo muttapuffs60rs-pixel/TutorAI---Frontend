@@ -33,8 +33,8 @@ class OpeningDayWelcomeOffer extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               eligible
-                  ? 'Your account qualifies for 50,000 welcome credits: 30,000 standard + 20,000 bonus. Check your remaining balance in the usage meter.'
-                  : 'New accounts created on opening day receive 50,000 welcome credits: 30,000 standard + 20,000 bonus.',
+                  ? 'Your account qualifies for 50,000 welcome credits. Check your remaining balance in the usage meter.'
+                  : 'New accounts created on opening day receive 50,000 welcome credits.',
             ),
             const SizedBox(height: 8),
             const Text(
@@ -46,3 +46,4 @@ class OpeningDayWelcomeOffer extends StatelessWidget {
     );
   }
 }
+

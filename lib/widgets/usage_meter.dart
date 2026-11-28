@@ -115,7 +115,7 @@ class _UsageMeterState extends State<UsageMeter> {
       final fraction = allowance > 0
           ? (daily / allowance).clamp(0.0, 1.0)
           : null;
-      final welcomeAllowance = (credits['welcome_allowance'] as num?) ?? 30000;
+      final welcomeAllowance = (credits['welcome_allowance'] as num?) ?? 50000;
       final welcomeFraction = welcomeAllowance > 0
           ? (welcome / welcomeAllowance).clamp(0.0, 1.0)
           : 0.0;

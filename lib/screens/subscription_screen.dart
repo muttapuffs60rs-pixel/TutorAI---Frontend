@@ -340,7 +340,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                 const SizedBox(height: 24),
 
                 const Text(
-                  'New accounts receive 30,000 welcome credits once. Free accounts also have a separate daily allowance, shown with remaining welcome credits in the usage meter.',
+                  'New accounts receive 50,000 welcome credits once. Free accounts also have a separate daily allowance, shown with remaining welcome credits in the usage meter.',
                 ),
                 const SizedBox(height: 12),
                 const OpeningDayWelcomeOffer(),

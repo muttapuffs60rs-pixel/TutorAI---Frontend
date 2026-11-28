@@ -16,7 +16,7 @@ void main() {
       ),
     );
     expect(
-      find.textContaining('30,000 standard + 20,000 bonus'),
+      find.textContaining('50,000 welcome credits'),
       findsOneWidget,
     );
     expect(find.textContaining('No purchase needed'), findsOneWidget);
@@ -58,3 +58,4 @@ void main() {
     expect(find.byType(Card), findsNothing);
   });
 }
+
