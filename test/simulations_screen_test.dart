@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/screens/simulations_screen.dart';
+import 'package:tutor_preethi/screens/simulations_screen.dart';
 
 void main() {
   for (final width in [320.0, 390.0, 1280.0]) {
