@@ -11,6 +11,7 @@ import '../widgets/opening_day_welcome_offer.dart';
 import 'subject_selection_screen.dart';
 import 'live_quiz/live_quiz_entry_screen.dart';
 import 'student_profile_screen.dart';
+import 'simulations_screen.dart';
 
 class HomeSelectionScreen extends StatefulWidget {
   const HomeSelectionScreen({super.key});
@@ -275,9 +276,10 @@ class _HomeSelectionScreenState extends State<HomeSelectionScreen> {
                           _LearningCard(
                             width: width,
                             title: 'Simulations',
-                            subtitle: 'Coming soon',
+                            subtitle: 'Class 10 · Tamil Nadu State Board',
                             icon: Icons.science_outlined,
                             color: Tailwind.pastels[3],
+                            onTap: () => open(const SimulationsScreen()),
                           ),
                         ],
                       );

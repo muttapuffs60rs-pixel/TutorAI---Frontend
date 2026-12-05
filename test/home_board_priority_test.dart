@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tutor_preethi/screens/home_selection_screen.dart';
 import 'package:tutor_preethi/screens/board_selection_screen.dart';
 import 'package:tutor_preethi/screens/student_tutorial.dart';
+import 'package:tutor_preethi/screens/simulations_screen.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -38,6 +39,19 @@ void main() {
     );
   });
   tearDownAll(() => Supabase.instance.dispose());
+  testWidgets('Simulations card opens entry screen and back returns home', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: HomeSelectionScreen()));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Simulations'));
+    await tester.tap(find.text('Simulations'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SimulationsScreen), findsOneWidget);
+    expect(find.text('Open simulations'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byType(HomeSelectionScreen), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
   for (final scale in [1.0, 1.8]) {
     testWidgets(
       'welcome is first and board change action opens saved board at text scale $scale',
