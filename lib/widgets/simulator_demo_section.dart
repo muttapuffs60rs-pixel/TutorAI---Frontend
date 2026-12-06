@@ -62,7 +62,7 @@ class _SimulatorDemoSectionState extends State<SimulatorDemoSection> {
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
       ),
-      borderRadius: BorderRadius.circular(28),
+      borderRadius: BorderRadius.circular(20),
     ),
     padding: const EdgeInsets.all(20),
     child: Column(
@@ -87,23 +87,25 @@ class _SimulatorDemoSectionState extends State<SimulatorDemoSection> {
         ),
         const SizedBox(height: 16),
         const Text(
-          'Small cells.\nBig discoveries.',
+          'Explore cells in 3D',
           style: TextStyle(
             color: Colors.white,
-            fontSize: 30,
+            fontSize: 22,
             height: 1.12,
             fontWeight: FontWeight.w800,
           ),
         ),
         const SizedBox(height: 10),
         const Text(
-          'Step inside a cell. Pull it apart.\nSee how life works — in interactive 3D.',
+          'Rotate, zoom and explore what’s inside.',
           style: TextStyle(color: Color(0xFFD2E3E9), fontSize: 15, height: 1.5),
         ),
         const SizedBox(height: 20),
         LayoutBuilder(
           builder: (context, constraints) {
-            final wide = constraints.maxWidth >= 620;
+            final wide =
+                constraints.maxWidth >= 250 &&
+                MediaQuery.textScalerOf(context).scale(14) <= 20;
             final cards = [
               for (final cell in DemoCell.values)
                 _CellDemoCard(
@@ -126,18 +128,9 @@ class _SimulatorDemoSectionState extends State<SimulatorDemoSection> {
                   );
           },
         ),
-        const SizedBox(height: 16),
-        const Wrap(
-          spacing: 18,
-          runSpacing: 8,
-          children: [
-            _DemoFeature(Icons.threed_rotation, 'Rotate & zoom'),
-            _DemoFeature(Icons.layers_outlined, 'Assemble & explode'),
-          ],
-        ),
         const SizedBox(height: 12),
         const Text(
-          'Two free demos · No credits needed · Opens in a new tab',
+          'Free for everyone · No credits needed · Opens in a new tab',
           style: TextStyle(color: Color(0xFFB5D6DF), fontSize: 12, height: 1.4),
         ),
         if (_error != null)
@@ -175,24 +168,6 @@ class _DemoBadge extends StatelessWidget {
   );
 }
 
-class _DemoFeature extends StatelessWidget {
-  const _DemoFeature(this.icon, this.text);
-  final IconData icon;
-  final String text;
-  @override
-  Widget build(BuildContext context) => Row(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Icon(icon, size: 18, color: const Color(0xFFBCE6DD)),
-      const SizedBox(width: 6),
-      Text(
-        text,
-        style: const TextStyle(color: Color(0xFFD2E3E9), fontSize: 12),
-      ),
-    ],
-  );
-}
-
 class _CellDemoCard extends StatelessWidget {
   const _CellDemoCard({
     required this.cell,
@@ -202,6 +177,7 @@ class _CellDemoCard extends StatelessWidget {
   final DemoCell cell;
   final bool opening;
   final VoidCallback? onTap;
+
   @override
   Widget build(BuildContext context) {
     final plant = cell == DemoCell.plant;
@@ -212,101 +188,40 @@ class _CellDemoCard extends StatelessWidget {
       enabled: onTap != null,
       child: Material(
         color: plant ? const Color(0xFFE9F6E9) : const Color(0xFFF2EDFF),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(14),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
           excludeFromSemantics: true,
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Row(
-                  children: [
-                    ExcludeSemantics(
-                      child: SizedBox(
-                        width: 96,
-                        height: 96,
-                        child: CustomPaint(painter: _CellPreviewPainter(plant)),
-                      ),
+                ExcludeSemantics(
+                  child: Center(
+                    child: SizedBox(
+                      width: 64,
+                      height: 64,
+                      child: CustomPaint(painter: _CellPreviewPainter(plant)),
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            plant ? 'PLANT WORLD' : 'ANIMAL WORLD',
-                            style: TextStyle(
-                              fontSize: 9,
-                              letterSpacing: 1,
-                              fontWeight: FontWeight.w800,
-                              color: plant
-                                  ? const Color(0xFF3D7450)
-                                  : const Color(0xFF795CA9),
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          Text(
-                            plant ? 'Plant cell' : 'Animal cell',
-                            style: const TextStyle(
-                              color: Color(0xFF173542),
-                              fontSize: 21,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                          const SizedBox(height: 5),
-                          Text(
-                            plant
-                                ? 'Discover nature’s tiny building blocks.'
-                                : 'Meet the tiny world inside you.',
-                            style: const TextStyle(
-                              color: Color(0xFF50636E),
-                              fontSize: 12,
-                              height: 1.4,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
-                const SizedBox(height: 12),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 12,
+                const SizedBox(height: 8),
+                Text(
+                  opening ? 'Opening…' : label,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Color(0xFF173542),
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
                   ),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFC93C10),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Row(
-                    children: [
-                      const Icon(
-                        Icons.play_arrow_rounded,
-                        color: Colors.white,
-                        size: 22,
-                      ),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        child: Text(
-                          opening ? 'Opening…' : label,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                      const Icon(
-                        Icons.arrow_forward_rounded,
-                        color: Colors.white,
-                        size: 18,
-                      ),
-                    ],
-                  ),
+                ),
+                const SizedBox(height: 4),
+                const Icon(
+                  Icons.arrow_forward_rounded,
+                  size: 18,
+                  color: Color(0xFFC93C10),
                 ),
               ],
             ),
