@@ -12,6 +12,7 @@ import 'subject_selection_screen.dart';
 import 'live_quiz/live_quiz_entry_screen.dart';
 import 'student_profile_screen.dart';
 import '../widgets/simulator_demo_section.dart';
+import 'simulations_screen.dart';
 
 class HomeSelectionScreen extends StatefulWidget {
   const HomeSelectionScreen({super.key});
@@ -277,10 +278,10 @@ class _HomeSelectionScreenState extends State<HomeSelectionScreen> {
                           _LearningCard(
                             width: width,
                             title: 'Simulations',
-                            subtitle: 'Coming soon',
+                            subtitle: '117 Science experiments · Subscribers',
                             icon: Icons.science_outlined,
                             color: Tailwind.pastels[3],
-                            onTap: null,
+                            onTap: () => open(const SimulationsScreen()),
                           ),
                         ],
                       );

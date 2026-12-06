@@ -15,6 +15,9 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           home: SimulationsScreen(
+            accessLoader: () async => Uri.parse(
+              'https://akka-tutor-backend.onrender.com/simulations/start#test-ticket',
+            ),
             launcher: (uri) async {
               destination = uri;
               return true;
@@ -22,10 +25,15 @@ void main() {
           ),
         ),
       );
+      await tester.pumpAndSettle();
       await tester.ensureVisible(find.text('Open simulations'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Open simulations'));
       await tester.pumpAndSettle();
-      expect(destination.toString(), 'https://tutor-gamified.onrender.com/');
+      expect(
+        destination.toString(),
+        'https://akka-tutor-backend.onrender.com/simulations/start#test-ticket',
+      );
       expect(destination!.query, isEmpty);
       expect(tester.takeException(), isNull);
     });
@@ -35,6 +43,9 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: SimulationsScreen(
+          accessLoader: () async => Uri.parse(
+            'https://akka-tutor-backend.onrender.com/simulations/start#test-ticket',
+          ),
           launcher: (_) async {
             if (++attempts == 1) throw Exception('blocked');
             return true;
@@ -42,12 +53,14 @@ void main() {
         ),
       ),
     );
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Open simulations'));
     await tester.pumpAndSettle();
     expect(
       find.text('Could not open simulations. Please try again.'),
       findsOneWidget,
     );
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Open simulations'));
     await tester.pumpAndSettle();
     expect(attempts, 2);
