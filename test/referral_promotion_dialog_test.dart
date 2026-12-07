@@ -59,6 +59,7 @@ void main() {
       );
       await tester.tap(find.text('Open'));
       await tester.pumpAndSettle();
+      expect(find.text('500,000'), findsOneWidget);
       final button = find.widgetWithText(
         accept ? FilledButton : TextButton,
         accept ? 'Invite a friend' : 'Maybe later',

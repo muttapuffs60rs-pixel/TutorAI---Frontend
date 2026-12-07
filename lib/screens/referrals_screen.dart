@@ -226,7 +226,7 @@ class _ReferralsScreenState extends State<ReferralsScreen> {
                   ),
                   const SizedBox(height: 10),
                   const Text(
-                    'Invite a friend and earn up to 50,000 study credits when they make their first paid purchase.',
+                    'Invite a friend and earn up to 500,000 study credits when they make their first paid purchase.',
                     style: TextStyle(color: Color(0xFFD9E8EB), height: 1.5),
                   ),
                   if (data != null) ...[
@@ -345,9 +345,9 @@ class _ReferralsScreenState extends State<ReferralsScreen> {
                       children: [
                         for (final reward in const [
                           ['₹49', '10,000', 'Coming soon'],
-                          ['₹249', '20,000', 'Standard'],
-                          ['₹499', '30,000', 'Syllabus Master'],
-                          ['₹999', '50,000', 'Premium'],
+                          ['₹249', '200,000', 'Standard'],
+                          ['₹499', '300,000', 'Syllabus Master'],
+                          ['₹999', '500,000', 'Premium'],
                         ])
                           Container(
                             width: width,

@@ -74,7 +74,7 @@ class ReferralPromotionDialog extends StatelessWidget {
                     ),
                   ),
                   const Text(
-                    '50,000',
+                    '500,000',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 48,
