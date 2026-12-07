@@ -1,4 +1,6 @@
 import '../widgets/referral_invite_banner.dart';
+import '../widgets/referral_promotion_dialog.dart';
+import 'referrals_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'board_selection_screen.dart';
 import 'student_tutorial.dart';
@@ -21,6 +23,7 @@ class HomeSelectionScreen extends StatefulWidget {
 
 class _HomeSelectionScreenState extends State<HomeSelectionScreen> {
   bool _showIntroduction = false;
+  bool _referralChecked = false;
   @override
   void initState() {
     super.initState();
@@ -35,12 +38,56 @@ class _HomeSelectionScreenState extends State<HomeSelectionScreen> {
     }
     try {
       final needed = await StudentTutorial.needsIntroduction(userId);
-      if (!mounted || !needed || supabase.auth.currentUser?.id != userId) {
+      if (!mounted || supabase.auth.currentUser?.id != userId) {
         return;
       }
-      setState(() => _showIntroduction = true);
+      if (needed) {
+        setState(() => _showIntroduction = true);
+      } else {
+        await _showReferralPromotion();
+      }
     } catch (error) {
       debugPrint('Tutorial preference unavailable: $error');
+    }
+  }
+
+  Future<void> _showReferralPromotion() async {
+    if (_referralChecked || _showIntroduction || !mounted) return;
+    final userId = supabase.auth.currentUser?.id;
+    if (userId == null ||
+        savedBoard(supabase.auth.currentUser?.userMetadata) == null) {
+      return;
+    }
+    _referralChecked = true;
+    try {
+      if (!await ReferralPromotionFrequency.shouldShow(userId)) return;
+      if (!mounted ||
+          _showIntroduction ||
+          supabase.auth.currentUser?.id != userId ||
+          ModalRoute.of(context)?.isCurrent != true) {
+        return;
+      }
+      final result = showDialog<bool>(
+        context: context,
+        builder: (_) => const ReferralPromotionDialog(),
+      );
+      // Failure to save a promotional preference must not block learning.
+      try {
+        await ReferralPromotionFrequency.markShown(userId);
+      } catch (error) {
+        debugPrint('Referral reminder preference unavailable: $error');
+      }
+      final invite = await result;
+      if (!mounted ||
+          invite != true ||
+          supabase.auth.currentUser?.id != userId) {
+        return;
+      }
+      await Navigator.of(
+        context,
+      ).push(MaterialPageRoute(builder: (_) => const ReferralsScreen()));
+    } catch (error) {
+      debugPrint('Referral promotion unavailable: $error');
     }
   }
 
@@ -66,6 +113,9 @@ class _HomeSelectionScreenState extends State<HomeSelectionScreen> {
             setState(() => _showIntroduction = false);
             final id = supabase.auth.currentUser?.id;
             if (id != null) StudentTutorial.remember(id);
+            WidgetsBinding.instance.addPostFrameCallback(
+              (_) => _showReferralPromotion(),
+            );
           },
         ),
       );
