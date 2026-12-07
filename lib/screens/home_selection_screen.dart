@@ -51,8 +51,10 @@ class _HomeSelectionScreenState extends State<HomeSelectionScreen> {
     }
   }
 
-  Future<void> _showReferralPromotion() async {
-    if (_referralChecked || _showIntroduction || !mounted) return;
+  Future<void> _showReferralPromotion({bool requested = false}) async {
+    if ((!requested && _referralChecked) || _showIntroduction || !mounted) {
+      return;
+    }
     final userId = supabase.auth.currentUser?.id;
     if (userId == null ||
         savedBoard(supabase.auth.currentUser?.userMetadata) == null) {
@@ -60,13 +62,16 @@ class _HomeSelectionScreenState extends State<HomeSelectionScreen> {
     }
     _referralChecked = true;
     try {
-      if (!await ReferralPromotionFrequency.shouldShow(userId)) return;
+      if (!requested && !await ReferralPromotionFrequency.shouldShow(userId)) {
+        return;
+      }
       if (!mounted ||
           _showIntroduction ||
           supabase.auth.currentUser?.id != userId ||
           ModalRoute.of(context)?.isCurrent != true) {
         return;
       }
+      final navigator = Navigator.of(context);
       final result = showDialog<bool>(
         context: context,
         builder: (_) => const ReferralPromotionDialog(),
@@ -78,14 +83,14 @@ class _HomeSelectionScreenState extends State<HomeSelectionScreen> {
         debugPrint('Referral reminder preference unavailable: $error');
       }
       final invite = await result;
-      if (!mounted ||
+      if (!navigator.mounted ||
           invite != true ||
           supabase.auth.currentUser?.id != userId) {
         return;
       }
-      await Navigator.of(
-        context,
-      ).push(MaterialPageRoute(builder: (_) => const ReferralsScreen()));
+      await navigator.push(
+        MaterialPageRoute(builder: (_) => const ReferralsScreen()),
+      );
     } catch (error) {
       debugPrint('Referral promotion unavailable: $error');
     }
@@ -132,6 +137,11 @@ class _HomeSelectionScreenState extends State<HomeSelectionScreen> {
         title: const Text('Arivora'),
         centerTitle: true,
         actions: [
+          IconButton(
+            tooltip: 'Refer a friend',
+            icon: const Icon(Icons.card_giftcard_outlined),
+            onPressed: () => _showReferralPromotion(requested: true),
+          ),
           IconButton(
             tooltip: 'My profile',
             icon: const Icon(Icons.account_circle_outlined),
