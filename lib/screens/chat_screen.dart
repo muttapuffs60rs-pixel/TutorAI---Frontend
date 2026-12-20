@@ -21,6 +21,7 @@ import '../theme/tailwind_theme.dart';
 import '../services/profile_service.dart';
 import '../services/answer_library_service.dart';
 import '../services/chat_transport.dart';
+import '../widgets/tuition_feedback.dart';
 
 class ChatMessage {
   final String text;
@@ -504,6 +505,10 @@ class _ChatScreenState extends State<ChatScreen> {
         if (mounted && _serverSessionLimitReached) {
           FocusScope.of(context).unfocus();
         }
+        if (mounted && !showPaywall && fullAnswer.trim().isNotEmpty &&
+            !fullAnswer.contains('[The reply could not be completed. Please try again.]')) {
+          _offerFeedback(user.id, payload['client_request_id'] as String);
+        }
       } else {
         final rawBody = await streamedResponse.stream.bytesToString();
         dynamic detail;
@@ -534,6 +539,17 @@ class _ChatScreenState extends State<ChatScreen> {
       if (mounted) setState(() => isLoading = false);
       _scrollToBottom();
     }
+  }
+
+  Future<void> _offerFeedback(String uid, String requestId) async {
+    if (supabase.auth.currentUser?.id != uid) return;
+    await offerTuitionFeedback(context, eligible: () async {
+      final due = await supabase.rpc('tuition_feedback_due', params: {'request_key': requestId});
+      return due == true && mounted && !isLoading && supabase.auth.currentUser?.id == uid;
+    }, save: (rating, comment) async {
+      if (supabase.auth.currentUser?.id != uid) throw StateError('Account changed');
+      await supabase.rpc('record_tuition_feedback', params: {'stars': rating, 'notes': comment});
+    });
   }
 
   Future<void> _loadProfileData() async {
